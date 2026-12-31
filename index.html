@@ -138,6 +138,23 @@ main{margin-left:var(--nav)} section{border-bottom:1px solid rgba(255,255,255,.0
 .cta p{color:#c7cde7;font-size:18px} .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px} .btn{padding:13px 20px;border-radius:9px;border:1px solid #44518e;background:#10183a;transition:.25s} .btn.primary{background:linear-gradient(100deg,#267eea,#7d4cff);border:0} .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
 footer{margin-left:var(--nav);padding:25px 34px;color:#737b9d;font-size:12px;border-top:1px solid rgba(255,255,255,.06);text-align:center}
 .mobilebar{display:none}
+/* 手機版選單 */
+.mobilebar a.mark{color:transparent !important;text-decoration:none}
+.mobilebar .mb-right{display:flex;align-items:center;gap:14px}
+.mb-toggle{width:40px;height:36px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
+.mb-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:#e8eaff;transition:.25s}
+.mb-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mb-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mb-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:absolute;left:0;right:0;top:100%;background:rgba(5,8,22,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 16px 18px;max-height:calc(100vh - 60px);overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mobile-menu[hidden]{display:none}
+.mobile-menu>a{display:flex;justify-content:space-between;align-items:baseline;padding:13px 6px;border-bottom:1px solid rgba(255,255,255,.06);font-size:16px !important;color:#f1f2ff !important}
+.mobile-menu>a small{font-size:11px;letter-spacing:.12em;color:#7f88b5}
+.mobile-menu>a:active{background:rgba(255,255,255,.04)}
+.mm-sub{display:grid;gap:8px;margin-top:14px}
+.mm-sub a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px !important;color:#c8ccea !important;background:rgba(139,92,255,.06)}
+@media(max-width:980px){section[id]{scroll-margin-top:62px}}
+
 .reveal{opacity:0;transform:translateY(18px);transition:.7s ease} .reveal.show{opacity:1;transform:none}
 @media(max-width:980px){
   :root{--nav:0px} .sidebar{display:none} main{margin-left:0} footer{margin-left:0} .mobilebar{display:flex;position:sticky;top:0;z-index:50;background:rgba(5,8,22,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px 16px;justify-content:space-between;align-items:center} .mobilebar .mark{font-size:26px} .mobilebar a{font-size:12px;color:#c6cbea}
@@ -490,7 +507,8 @@ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-siz
 </style>
   </head>
 <body>
-<div class="mobilebar"><div class="mark">TM</div><a href="#contact">邀約合作 ↗</a></div>
+<div class="mobilebar"><a class="mark" href="#home">TM</a><div class="mb-right"><a class="mb-cta" href="#contact">邀約合作 ↗</a><button class="mb-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="頁面選單" hidden><a href="#home">首頁<small>HOME</small></a><a href="#about">關於我<small>ABOUT</small></a><a href="#topics">演講主題<small>TOPICS</small></a><a href="#highlights">演講實績<small>EXPERIENCE</small></a><a href="#academic">學術研究<small>RESEARCH</small></a><a href="#portfolio">作品現場<small>WORKS</small></a><a href="#missgame">Miss GAME<small></small></a><a href="#media">媒體報導<small>MEDIA</small></a><a href="#impact">社會參與<small>IMPACT</small></a><a href="#contact">合作邀約<small>CONTACT</small></a><div class="mm-sub"><a href="talks.html">歷年演講／授課主題列表 →</a><a href="media.html">歷年專訪列表 →</a></div></nav></div>
 <aside class="sidebar">
   <div class="mark">TM</div><div class="name-mini">CHIA-LIN HSIAO<span>蕭佳琳</span></div>
   <nav class="nav">
@@ -764,5 +782,28 @@ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-siz
 <footer>© 2026 Jialin Hsiao. Personal brand website draft v5.</footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){var t=document.querySelector('.mb-toggle'),m=document.getElementById('mobileMenu');if(!t||!m)return;
+function set(o){t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'關閉選單':'開啟選單');m.hidden=!o;}
+t.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.mobilebar'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});})();
+</script>
+<button class="to-top" type="button" aria-label="回到頁面頂端" title="回到頂端">↑</button>
+<style>
+.to-top{position:fixed;right:22px;bottom:22px;z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,#267eea,#7d4cff);color:#fff;font-size:20px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,filter .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{filter:brightness(1.12)}
+.to-top:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:640px){.to-top{right:16px;bottom:16px;width:42px;height:42px}}
+</style>
+<script>
+(function(){var b=document.querySelector('.to-top');if(!b)return;
+function t(){b.classList.toggle('show',window.scrollY>600)}
+window.addEventListener('scroll',t,{passive:true});t();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
 </script>
 </body></html>

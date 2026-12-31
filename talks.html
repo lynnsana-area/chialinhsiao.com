@@ -45,8 +45,13 @@ li b{display:block;font-size:16px} li em{font-style:normal;font-size:11px;font-w
 .cta{margin-top:56px;padding:30px;border:1px solid var(--line);border-radius:16px;text-align:center;background:linear-gradient(145deg,#0a0f23,#070a16)}
 .cta p{color:var(--muted);margin:0 0 18px}
 .btn{display:inline-block;padding:13px 20px;border-radius:9px;background:linear-gradient(100deg,#267eea,#7d4cff);transition:.25s} .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.jump{display:flex;gap:10px;margin:-24px 0 40px} .jump a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#c8ccea;background:var(--card);transition:.2s} .jump a:hover{border-color:var(--blue);color:#fff}
+.part{font-size:clamp(24px,3vw,32px);margin:56px 0 4px;letter-spacing:-.02em;scroll-margin-top:90px} .part:first-of-type{margin-top:8px}
+.part:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:12px;vertical-align:4px;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.courses{grid-template-columns:1fr} .courses h2{display:none} .courses li{grid-template-columns:190px 1fr}
+.btn-line{background:transparent;border:1px solid rgba(6,199,85,.6);margin:8px 0 0 8px} @media(max-width:640px){.btn-line{margin:10px 0 0}} .btn-line:hover{border-color:rgba(6,199,85,1)}
 footer{text-align:center;color:#667099;font-size:12px;padding:30px}
-@media(max-width:640px){.year{grid-template-columns:1fr;gap:12px} .year h2{position:static} .year h2 small{display:inline;margin-left:10px} li{grid-template-columns:1fr;gap:4px} .wrap{padding:48px 18px 70px}}
+@media(max-width:640px){.year{grid-template-columns:1fr;gap:12px} .year h2{position:static} .year h2 small{display:inline;margin-left:10px} li,.courses li{grid-template-columns:1fr;gap:4px} .wrap{padding:48px 18px 70px}}
 </style>
 </head>
 <body>
@@ -58,6 +63,8 @@ footer{text-align:center;color:#667099;font-size:12px;padding:30px}
   <div class="stats">
     <div class="stat"><b>2015–2026</b><span>持續分享</span></div>
   </div>
+  <nav class="jump"><a href="#talks">演講</a><a href="#courses">授課</a></nav>
+  <h2 class="part" id="talks">演講</h2>
   <section class="year"><h2>2026</h2>
     <ol>
       <li><time>10/27-28</time><div><b>社工督導 桌遊製作工作坊</b><span>台灣小螞蟻教育關懷協會</span></div></li>
@@ -81,13 +88,11 @@ footer{text-align:center;color:#667099;font-size:12px;padding:30px}
       <li><time>11/14</time><div><b>創意與創業　實境密室逃脫產業介紹</b><span>國立澎湖科技大學</span></div></li>
       <li><time>10/28</time><div><b>密室逃脫與創新管理</b><span>慈濟大學經營管理學系</span></div></li>
       <li><time>09 月</time><div><b>豐富有趣的遊戲人生</b><span>Podcast《老O談生活》EP60</span></div></li>
-      <li><time>09 – 12</time><div><b>教學實踐計畫 <em>授課</em></b><span>國立臺灣師範大學運動休閒與餐旅管理研究所</span></div></li>
     </ol>
   </section>
   <section class="year"><h2>2021</h2>
     <ol>
       <li><time>11/24</time><div><b>當旅遊遇上密室逃脫</b><span>致理科技大學休閒遊憩管理系</span></div></li>
-      <li><time>09 – 2022/02</time><div><b>畢業製作 <em>授課</em></b><span>國立台灣戲曲學院劇場學系</span></div></li>
       <li><time>01/22</time><div><b>密室逃脫遊戲類型解構與實踐</b><span>臺北市立弘道國民中學</span></div></li>
     </ol>
   </section>
@@ -112,7 +117,6 @@ footer{text-align:center;color:#667099;font-size:12px;padding:30px}
   <section class="year"><h2>2018</h2>
     <ol>
       <li><time>07/13</time><div><b>實境密室逃脫不一樣的新型產業</b><span>中國文化大學推廣教育部</span></div></li>
-      <li><time>07/11 – 08/03</time><div><b>密室逃脫設計實戰工作坊 <em>授課</em></b><span>中國文化大學進修推廣部</span></div></li>
       <li><time>05/03</time><div><b>不一樣的新型產業 – 密室逃脫</b><span>穀保家商觀光事業系</span></div></li>
       <li><time>03/22</time><div><b>不一樣的新型產業 – 密室逃脫</b><span>致理科技大學休閒遊憩管理系</span></div></li>
     </ol>
@@ -132,15 +136,20 @@ footer{text-align:center;color:#667099;font-size:12px;padding:30px}
       <li><time>11/29</time><div><b>逃出框架！新新世代的新型就業力</b><span>苗栗縣政府勞工及青年發展處；育達科技大學休閒事業管理學系</span></div></li>
     </ol>
   </section>
-  <section class="year"><h2>2015</h2>
+  <h2 class="part" id="courses">授課</h2>
+  <section class="year courses"><h2>授課</h2>
     <ol>
-      <li><time>02 – 2016/02</time><div><b>休閒與健康生活 <em>授課</em></b><span>龍華科技大學觀光系</span></div></li>
-      <li><time>02 – 2016/02</time><div><b>銀髮休閒規劃 <em>授課</em></b><span>龍華科技大學觀光系</span></div></li>
+      <li><time>2022/09 – 2022/12</time><div><b>教學實踐計畫</b><span>國立臺灣師範大學運動休閒與餐旅管理研究所</span></div></li>
+      <li><time>2021/09 – 2022/02</time><div><b>畢業製作</b><span>國立台灣戲曲學院劇場學系</span></div></li>
+      <li><time>2018/07/11 – 2018/08/03</time><div><b>密室逃脫設計實戰工作坊</b><span>中國文化大學進修推廣部</span></div></li>
+      <li><time>2015/02 – 2016/02</time><div><b>休閒與健康生活</b><span>龍華科技大學觀光系</span></div></li>
+      <li><time>2015/02 – 2016/02</time><div><b>銀髮休閒規劃</b><span>龍華科技大學觀光系</span></div></li>
     </ol>
   </section>
   <div class="cta">
     <p>想邀請蕭佳琳博士到您的學校、企業或活動分享？</p>
     <a class="btn" href="mailto:lynnsana@gmail.com?subject=演講／合作邀約">立即邀約合作</a>
+    <a class="btn btn-line" href="https://line.me/ti/p/jaOZNBvYhq" target="_blank" rel="noopener">LINE ID：lynnmoon ↗</a>
   </div>
 </main>
 <footer>© 2026 Jialin Hsiao.</footer>
